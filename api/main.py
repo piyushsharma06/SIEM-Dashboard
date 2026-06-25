@@ -1,6 +1,6 @@
 from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
+
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 from pathlib import Path
@@ -16,8 +16,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Mount static files
-app.mount("/static", StaticFiles(directory="static"), name="static")
 
 # In-memory log store
 log_store = generate_sample_logs(60)
